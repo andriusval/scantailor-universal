@@ -36,10 +36,8 @@ void
 ImageLoader::allowLargeImages()
 {
 #if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
-    // A limit that the user sets in QT_IMAGEIO_MAXALLOC stays in effect.
-    if (!qEnvironmentVariableIsSet("QT_IMAGEIO_MAXALLOC")) {
-        QImageReader::setAllocationLimit(0);
-    }
+    // Qt reads QT_IMAGEIO_MAXALLOC first, so a limit that the user sets stays in effect.
+    QImageReader::setAllocationLimit(0);
 #endif
 }
 
