@@ -32,6 +32,17 @@
 #include <QIODevice>
 #include <QFile>
 
+void
+ImageLoader::allowLargeImages()
+{
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    // A limit that the user sets in QT_IMAGEIO_MAXALLOC stays in effect.
+    if (!qEnvironmentVariableIsSet("QT_IMAGEIO_MAXALLOC")) {
+        QImageReader::setAllocationLimit(0);
+    }
+#endif
+}
+
 QImage
 ImageLoader::load(ImageId const& image_id)
 {
